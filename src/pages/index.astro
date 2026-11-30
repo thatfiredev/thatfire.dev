@@ -3,11 +3,20 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CookieConsent from "../components/CookieConsent.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import { getCollection } from "astro:content";
 import { PORTFOLIO_TITLE, SITE_AUTHOR, SITE_DESCRIPTION } from "../consts";
+
 const translations = {
 	en: "/",
 	pt: "/pt/",
 };
+
+const recentPosts = (
+	await getCollection("blog", ({ id }) => id.startsWith("en/"))
+)
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 4);
 ---
 
 <!doctype html>
@@ -21,66 +30,1006 @@ const translations = {
 	</head>
 	<body>
 		<Header />
-		<main>
-			<h3>👋 Hello there!</h3>
-			<p>
-				I'm {SITE_AUTHOR}. I work on the <a
-					href="https://firebase.google.com"
-					target="_blank">Firebase</a
-				>{" "}
-				team at Google, where I help mobile app builders integrate with Firebase
-				and Generative AI. I was born in Maputo 🇲🇿, and I'm currently living
-				in London 🇬🇧.
-			</p>
-			<h4>Current Projects</h4>
-			<p>
-				I'm working on{" "}
-				<a
-					href="http://firebase.google.com/products/firebase-ai-logic"
-					target="_blank">Firebase AI Logic</a
-				> and{" "}
-				<a
-					href="http://firebase.google.com/products/phone-number-verification"
-					target="_blank">Firebase Phone Number Verification</a
-				>{" "}
-				ensuring they can provide a great experience for anyone building
-				mobile apps.
-			</p>
-			<h4>Blog</h4>
-			<p>
-				I'm writing <a href="/blog">blog posts</a> again!
-			</p>
-			<p>
-				Before this website, I used to blog in the following platforms:
-			</p>
-			<ul>
-				<li>
-					<a href="https://medium.com/@thatfire.dev" target="_blank"
-						>Medium (2016-2020)</a
-					>
-				</li>
-				<li>
-					<a href="https://dev.to/rosariopfernandes/" target="_blank"
-						>dev.to (2019-2020)</a
-					>
-				</li>
-			</ul>
-			<h4>Videos</h4>
-			<p>
-				You can find all of my videos in <a
-					href="http://www.youtube.com/@thatfiredev"
-					target="_blank">my Youtube channel</a
-				>.
-			</p>
-			<h4>Open Source</h4>
-			<p>
-				Some of the projects I work on are Open Source. Learn more about
-				them on <a href="https://github.com/thatfiredev" target="_blank"
-					>my GitHub profile</a
-				> .
-			</p>
+		<main class="portfolio">
+			<!-- Hero Section -->
+			<section class="hero">
+				<h1 class="hero-title">👋 Hello there!</h1>
+				<div class="hero-copy">
+					<p class="hero-lead">
+						I'm <strong>{SITE_AUTHOR}</strong>—a London-based 🇬🇧 (Maputo-born
+						🇲🇿) <strong>Software &amp; Developer Relations Engineer</strong> with{" "}
+						<strong>8+ years</strong> shipping mobile SDKs, client-side
+						Generative AI, open-source tooling, and interactive developer
+						demos.
+					</p>
+					<p>
+						Most recently, I spent <strong>4.5+ years</strong> on the{" "}
+						<a
+							href="https://firebase.google.com"
+							target="_blank"
+							rel="noopener noreferrer">Firebase</a
+						>{" "}
+						team at Google, shipping production Android SDK features, leading
+						multi-platform Generative AI launches, and building demos, docs,
+						and workshops for mobile and web developers.
+					</p>
+				</div>
+
+				<aside class="opportunity-card" aria-label="Availability and contact">
+					<div class="opportunity-header">
+						<span class="status-dot" aria-hidden="true"></span>
+						<span class="opportunity-label">Open to new opportunities</span>
+					</div>
+					<p class="opportunity-text">
+						I've recently wrapped up my role at Google and I'm exploring my next
+						chapter in{" "}
+						<strong>Developer Relations / Technology Evangelism</strong>,{" "}
+						<strong>Senior Mobile &amp; AI Software Engineering</strong>, or{" "}
+						<strong>Applied AI / Developer Experience</strong> (London or
+						hybrid/remote).
+					</p>
+					<div class="cta-row">
+						<a
+							class="cta-btn cta-primary"
+							href="mailto:rosariofernandes51@gmail.com"
+						>
+							<svg
+								viewBox="0 0 24 24"
+								width="18"
+								height="18"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<rect width="20" height="16" x="2" y="4" rx="2"></rect>
+								<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+							</svg>
+							Email
+						</a>
+						<a
+							class="cta-btn cta-secondary"
+							href="https://www.linkedin.com/in/rosariopfernandes/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<svg
+								viewBox="0 0 24 24"
+								width="17"
+								height="17"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path
+									d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+								></path>
+							</svg>
+							LinkedIn
+						</a>
+						<a
+							class="cta-btn cta-secondary"
+							href="https://github.com/thatfiredev"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<svg
+								viewBox="0 0 16 16"
+								width="17"
+								height="17"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path
+									d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+								></path>
+							</svg>
+							GitHub
+						</a>
+					</div>
+				</aside>
+
+				<dl class="metrics-strip" aria-label="Highlights">
+					<div class="metric">
+						<dt>Mobile &amp; DevRel</dt>
+						<dd>8+ yrs</dd>
+					</div>
+					<div class="metric">
+						<dt>GenAI &amp; SDK Launches</dt>
+						<dd>6+</dd>
+					</div>
+					<div class="metric">
+						<dt>Maintained OSS Stars</dt>
+						<dd>14k+</dd>
+					</div>
+					<div class="metric">
+						<dt>International Talks</dt>
+						<dd>25+</dd>
+					</div>
+				</dl>
+			</section>
+
+			<!-- What I've Shipped -->
+			<section class="section" aria-labelledby="shipped-heading">
+				<div class="section-header">
+					<h2 id="shipped-heading">What I've Shipped</h2>
+				</div>
+
+				<!-- Featured Flagship Card -->
+				<article class="ship-card ship-card-featured">
+					<div class="ship-card-body">
+						<div class="ship-meta">
+							<span class="ship-tag">Generative AI</span>
+							<span class="ship-scope">Android · iOS · Flutter · Web</span>
+						</div>
+						<h3>Firebase AI Logic &amp; Hybrid Inference</h3>
+						<p>
+							Led DevRel launch execution across{" "}
+							<strong>6+ Gemini and client-side AI launches</strong>—including
+							Firebase AI Logic, Vertex AI in Firebase, hybrid on-device (SLM)
+							&amp; cloud (LLM) inference, and App Check—shipping official
+							guides, blogs, and remixable quickstarts across four platforms.
+						</p>
+					</div>
+					<div class="ship-links">
+						<a
+							class="action-link action-link-primary"
+							href="https://firebase.google.com/products/firebase-ai-logic"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Explore Firebase AI Logic <span aria-hidden="true">→</span>
+						</a>
+						<a
+							class="action-link"
+							href="https://firebase.google.com/docs/ai-logic"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Read Docs <span aria-hidden="true">→</span>
+						</a>
+					</div>
+				</article>
+
+				<!-- 6-Card Grid -->
+				<div class="ship-grid">
+					<article class="ship-card">
+						<div class="ship-card-body">
+							<div class="ship-meta">
+								<span class="ship-tag">Agentic UI</span>
+								<span class="ship-scope">Jetpack Compose · Flutter</span>
+							</div>
+							<h3>Agent-to-User Interface (A2UI)</h3>
+							<p>
+								Built reference Jetpack Compose and Flutter implementations,
+								reusable AI agent developer skills, and hands-on workshops for
+								Google's open generative UI protocol at{" "}
+								<strong>Google I/O</strong>, <strong>I/O Connect</strong>, and{" "}
+								<strong>Google Cloud Next</strong>.
+							</p>
+						</div>
+						<div class="ship-links">
+							<a
+								class="action-link"
+								href="https://a2ui.org"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Explore a2ui.org <span aria-hidden="true">→</span>
+							</a>
+							<a class="action-link" href="/blog/my-first-agent-skill/">
+								Agent Skill Write-up <span aria-hidden="true">→</span>
+							</a>
+						</div>
+					</article>
+
+					<article class="ship-card">
+						<div class="ship-card-body">
+							<div class="ship-meta">
+								<span class="ship-tag">Production SDK</span>
+								<span class="ship-scope">Kotlin · Android</span>
+							</div>
+							<h3>Kotlin Coroutines &amp; Flow APIs</h3>
+							<p>
+								Authored <strong>4 public API design proposals</strong> and
+								shipped native <code>suspend</code> and <code>Flow</code> APIs
+								into <code>firebase-android-sdk</code>, resolving multi-year
+								developer requests across Crashlytics, Performance Monitoring,
+								App Distribution, and Test Lab.
+							</p>
+						</div>
+						<div class="ship-links">
+							<a
+								class="action-link"
+								href="https://github.com/firebase/firebase-android-sdk"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								firebase-android-sdk <span aria-hidden="true">→</span>
+							</a>
+						</div>
+					</article>
+
+					<article class="ship-card">
+						<div class="ship-card-body">
+							<div class="ship-meta">
+								<span class="ship-tag">Open Source</span>
+								<span class="ship-scope">14k+ GitHub Stars</span>
+							</div>
+							<h3>Firebase Android Quickstarts &amp; AGP Modernization</h3>
+							<p>
+								Maintained <code>quickstart-android</code> and{" "}
+								<code>FirebaseUI-Android</code>, led migrations to{" "}
+								<strong>AGP 7.1+ &amp; Kotlin DSL</strong>, and built an AI
+								Agent Skill to automate AGP 9.0 upgrades across 4 Firebase
+								Android repositories.
+							</p>
+						</div>
+						<div class="ship-links">
+							<a
+								class="action-link"
+								href="https://github.com/firebase/quickstart-android"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								quickstart-android <span aria-hidden="true">→</span>
+							</a>
+							<a
+								class="action-link"
+								href="https://github.com/firebase/FirebaseUI-Android"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								FirebaseUI-Android <span aria-hidden="true">→</span>
+							</a>
+							<a
+								class="action-link"
+								href="https://github.com/firebase/quickstart-android/pull/2753"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								AGP 9 PR <span aria-hidden="true">→</span>
+							</a>
+						</div>
+					</article>
+
+					<article class="ship-card">
+						<div class="ship-card-body">
+							<div class="ship-meta">
+								<span class="ship-tag">Carrier Auth</span>
+								<span class="ship-scope">Android · TS.43</span>
+							</div>
+							<h3>Firebase Phone Number Verification</h3>
+							<p>
+								Engineered Android TS.43 telephony validation tooling and
+								codelabs to streamline SIM-based authentication onboarding with
+								global mobile network operators including{" "}
+								<strong>Deutsche Telekom</strong>.
+							</p>
+						</div>
+						<div class="ship-links">
+							<a
+								class="action-link"
+								href="https://firebase.google.com/products/phone-number-verification"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Product Overview <span aria-hidden="true">→</span>
+							</a>
+						</div>
+					</article>
+
+					<article class="ship-card">
+						<div class="ship-card-body">
+							<div class="ship-meta">
+								<span class="ship-tag">Personal OSS</span>
+								<span class="ship-scope">Google Peer Bonus</span>
+							</div>
+							<h3>firecoil</h3>
+							<p>
+								Created a Kotlin Coil image-loading extension for Cloud Storage
+								for Firebase, recognized with a{" "}
+								<strong>Google Open Source Peer Bonus (Q3 2020)</strong>.
+							</p>
+						</div>
+						<div class="ship-links">
+							<a
+								class="action-link"
+								href="https://github.com/thatfiredev/firecoil"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								View Repository <span aria-hidden="true">→</span>
+							</a>
+							<a
+								class="action-link"
+								href="https://github.com/thatfiredev"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								All GitHub Repos <span aria-hidden="true">→</span>
+							</a>
+						</div>
+					</article>
+
+					<article class="ship-card">
+						<div class="ship-card-body">
+							<div class="ship-meta">
+								<span class="ship-tag">Interactive Demos</span>
+								<span class="ship-scope">Google I/O · Cloud Next</span>
+							</div>
+							<h3>Flagship AI Showcases &amp; Mobile Experiments</h3>
+							<p>
+								Co-built cross-platform conference showcases including{" "}
+								<em>Google I/O Crossword</em>, <em>I/O FLIP</em>,{" "}
+								<em>MediaPipe</em> on-device ML demos, and the{" "}
+								<em>AI Penalty Challenge</em> (Google Cloud Next London)—plus
+								hands-on Android Gemini Decisions API demos.
+							</p>
+						</div>
+						<div class="ship-links">
+							<a
+								class="action-link"
+								href="https://www.youtube.com/@thatfiredev"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Watch on YouTube <span aria-hidden="true">→</span>
+							</a>
+							<a class="action-link" href="/blog/trying-gemini-decisions-api/">
+								Gemini Decisions Demos <span aria-hidden="true">→</span>
+							</a>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<!-- Technical Writing, Videos & Speaking -->
+			<section class="section" aria-labelledby="writing-heading">
+				<div class="section-header">
+					<h2 id="writing-heading">Writing, Videos &amp; Speaking</h2>
+				</div>
+
+				<div class="posts-grid">
+					{
+						recentPosts.map((post) => {
+							const slug = (post.id.split("/").pop() || "").replace(
+								/\.(md|mdx)$/,
+								"",
+							);
+							return (
+								<a class="post-card" href={`/blog/${slug}/`}>
+									<span class="post-date">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+									<h3>{post.data.title}</h3>
+									<p>{post.data.description}</p>
+									<span class="post-cta">
+										Read article <span aria-hidden="true">→</span>
+									</span>
+								</a>
+							);
+						})
+					}
+				</div>
+
+				<div class="community-card">
+					<div class="community-main">
+						<h3>Talks, Videos &amp; Community</h3>
+						<p>
+							Delivered <strong>25+ international talks &amp; workshops</strong>{" "}
+							(English &amp; Portuguese) at Google I/O, Cloud Next, Droidcon,
+							Fluttercon, KotlinConf, and React Summit; hosted YouTube technical
+							series and co-led <strong>55+ global Firebase GDEs</strong>.
+						</p>
+					</div>
+					<div class="community-links">
+						<a class="chip-link chip-link-accent" href="/blog">
+							All Blog Posts <span aria-hidden="true">→</span>
+						</a>
+						<a
+							class="chip-link chip-link-accent"
+							href="https://www.youtube.com/@thatfiredev"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							YouTube Channel <span aria-hidden="true">→</span>
+						</a>
+						<a
+							class="chip-link"
+							href="https://medium.com/@thatfire.dev"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Medium (2016–2020)
+						</a>
+						<a
+							class="chip-link"
+							href="https://dev.to/rosariopfernandes/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							dev.to (2019–2020)
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Let's Connect -->
+			<section class="section connect-section" aria-labelledby="connect-heading">
+				<div class="connect-card">
+					<h2 id="connect-heading">Let's Connect</h2>
+					<p>
+						If you're hiring for <strong>Developer Relations</strong>,{" "}
+						<strong>Mobile / AI Engineering</strong>, or{" "}
+						<strong>Developer Experience</strong>—or just want to chat about
+						Android, Flutter, GenAI, or developer communities—feel free to reach
+						out via{" "}
+						<a href="mailto:rosariofernandes51@gmail.com">email</a>,{" "}
+						<a
+							href="https://www.linkedin.com/in/rosariopfernandes/"
+							target="_blank"
+							rel="noopener noreferrer">LinkedIn</a
+						>, or{" "}
+						<a
+							href="https://github.com/thatfiredev"
+							target="_blank"
+							rel="noopener noreferrer">GitHub</a
+						>. Outside of code, I'm an avid gamer, comic book reader, and movie
+						buff.
+					</p>
+				</div>
+			</section>
 		</main>
 		<Footer translations={translations} />
 		<CookieConsent />
 	</body>
 </html>
+
+<style>
+	.portfolio {
+		--surface: #ffffff;
+		--surface-subtle: #f8fafc;
+		--surface-tint: #f1f5ff;
+		--border: rgba(var(--gray), 0.18);
+		--ink: rgb(var(--black));
+		--ink-body: #2d3748;
+		--ink-muted: #5a6a85;
+		--shadow-sm: 0 1px 2px rgba(15, 18, 25, 0.04),
+			0 4px 12px rgba(15, 18, 25, 0.04);
+		--shadow-md: 0 4px 12px rgba(15, 18, 25, 0.06),
+			0 12px 28px rgba(35, 55, 255, 0.07);
+		--radius-md: 14px;
+		--radius-lg: 18px;
+
+		width: 100%;
+		max-width: 960px;
+		box-sizing: border-box;
+		margin: 0 auto;
+		padding: 3rem 1.5rem 4.5rem;
+		font-size: 16.5px;
+		line-height: 1.65;
+		color: var(--ink-body);
+	}
+
+	.portfolio p {
+		margin: 0 0 1rem;
+	}
+
+	.portfolio p:last-child {
+		margin-bottom: 0;
+	}
+
+	.portfolio a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-color: rgba(35, 55, 255, 0.3);
+		text-underline-offset: 3px;
+		transition: color 0.15s ease, text-decoration-color 0.15s ease;
+	}
+
+	.portfolio a:hover {
+		color: var(--accent-dark);
+		text-decoration-color: var(--accent-dark);
+	}
+
+	.portfolio a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	.portfolio code {
+		font-size: 0.86em;
+		padding: 0.12em 0.42em;
+		border-radius: 5px;
+		background-color: rgba(35, 55, 255, 0.07);
+		color: var(--accent-dark);
+		font-weight: 500;
+	}
+
+	/* Hero */
+	.hero {
+		margin-bottom: 3.5rem;
+	}
+
+	.hero-title {
+		font-size: clamp(2rem, 4.2vw, 2.75rem);
+		line-height: 1.15;
+		letter-spacing: -0.025em;
+		margin: 0 0 1.1rem;
+		color: var(--ink);
+	}
+
+	.hero-copy {
+		max-width: 740px;
+		margin-bottom: 1.85rem;
+	}
+
+	.hero-lead {
+		font-size: 1.12rem;
+		line-height: 1.65;
+		color: var(--ink);
+	}
+
+	/* Opportunity CTA Card */
+	.opportunity-card {
+		background: linear-gradient(135deg, #ffffff 0%, #f4f7ff 100%);
+		border: 1px solid rgba(35, 55, 255, 0.2);
+		border-left: 4px solid var(--accent);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem 1.75rem;
+		box-shadow: var(--shadow-md);
+		margin-bottom: 1.5rem;
+	}
+
+	.opportunity-header {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin-bottom: 0.65rem;
+	}
+
+	.status-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background-color: #10b981;
+		box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+		flex-shrink: 0;
+	}
+
+	.opportunity-label {
+		font-size: 0.82rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: #047857;
+	}
+
+	.opportunity-text {
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--ink);
+		margin-bottom: 1.25rem;
+	}
+
+	.cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.cta-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.6rem 1.15rem;
+		border-radius: 10px;
+		font-size: 0.94rem;
+		font-weight: 700;
+		text-decoration: none !important;
+		transition: transform 0.15s ease, box-shadow 0.15s ease,
+			background-color 0.15s ease, border-color 0.15s ease;
+	}
+
+	.cta-btn:hover {
+		transform: translateY(-1px);
+	}
+
+	.cta-primary {
+		background: var(--accent);
+		color: #ffffff !important;
+		box-shadow: 0 2px 8px rgba(35, 55, 255, 0.28);
+	}
+
+	.cta-primary:hover {
+		background: var(--accent-dark);
+		color: #ffffff !important;
+		box-shadow: 0 4px 14px rgba(35, 55, 255, 0.34);
+	}
+
+	.cta-secondary {
+		background: var(--surface);
+		color: var(--ink) !important;
+		border: 1px solid rgba(var(--gray), 0.28);
+	}
+
+	.cta-secondary:hover {
+		background: var(--surface-subtle);
+		border-color: var(--accent);
+		color: var(--accent) !important;
+	}
+
+	/* Metrics Strip */
+	.metrics-strip {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.85rem;
+		margin: 0;
+	}
+
+	.metric {
+		display: flex;
+		flex-direction: column-reverse;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		padding: 0.9rem 1.1rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.metric dd {
+		margin: 0 0 0.15rem;
+		font-size: 1.45rem;
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		color: var(--ink);
+	}
+
+	.metric dt {
+		font-size: 0.82rem;
+		color: var(--ink-muted);
+		line-height: 1.3;
+	}
+
+	/* Sections */
+	.section {
+		margin-bottom: 3.5rem;
+	}
+
+	.section-header {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.section-header h2 {
+		font-size: 1.55rem;
+		letter-spacing: -0.02em;
+		margin: 0;
+		color: var(--ink);
+		white-space: nowrap;
+	}
+
+	.section-header::after {
+		content: "";
+		height: 1px;
+		flex: 1;
+		background: linear-gradient(
+			90deg,
+			rgba(var(--gray), 0.24) 0%,
+			rgba(var(--gray), 0.04) 100%
+		);
+	}
+
+	/* Shipped Cards */
+	.ship-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.ship-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		padding: 1.45rem 1.5rem 1.25rem;
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.15rem;
+		transition: transform 0.18s ease, box-shadow 0.18s ease,
+			border-color 0.18s ease;
+	}
+
+	.ship-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+		border-color: rgba(35, 55, 255, 0.28);
+	}
+
+	.ship-card-featured {
+		margin-bottom: 1.25rem;
+		padding: 1.65rem 1.75rem 1.4rem;
+		border-color: rgba(35, 55, 255, 0.24);
+		background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+	}
+
+	.ship-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.45rem 0.75rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.ship-tag {
+		display: inline-block;
+		font-size: 0.76rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--accent);
+		background: var(--surface-tint);
+		padding: 0.2rem 0.65rem;
+		border-radius: 999px;
+	}
+
+	.ship-scope {
+		font-size: 0.82rem;
+		color: var(--ink-muted);
+	}
+
+	.ship-card h3 {
+		font-size: 1.15rem;
+		line-height: 1.3;
+		margin: 0 0 0.55rem;
+		color: var(--ink);
+	}
+
+	.ship-card-featured h3 {
+		font-size: 1.3rem;
+	}
+
+	.ship-card p {
+		font-size: 0.94rem;
+		line-height: 1.62;
+		color: var(--ink-body);
+		margin: 0;
+	}
+
+	.ship-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid rgba(var(--gray), 0.14);
+	}
+
+	.action-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.36rem 0.8rem;
+		border-radius: 8px;
+		font-size: 0.86rem;
+		font-weight: 700;
+		text-decoration: none !important;
+		color: var(--accent) !important;
+		background: var(--surface-subtle);
+		border: 1px solid rgba(35, 55, 255, 0.18);
+		transition: background-color 0.15s ease, border-color 0.15s ease,
+			color 0.15s ease, transform 0.15s ease;
+	}
+
+	.action-link:hover {
+		background: var(--surface-tint);
+		border-color: var(--accent);
+		color: var(--accent-dark) !important;
+	}
+
+	.action-link-primary {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #ffffff !important;
+	}
+
+	.action-link-primary:hover {
+		background: var(--accent-dark);
+		border-color: var(--accent-dark);
+		color: #ffffff !important;
+	}
+
+	/* Writing, Videos & Speaking */
+	.posts-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.post-card {
+		display: flex;
+		flex-direction: column;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		padding: 1.4rem 1.5rem;
+		box-shadow: var(--shadow-sm);
+		text-decoration: none !important;
+		color: inherit !important;
+		transition: transform 0.18s ease, box-shadow 0.18s ease,
+			border-color 0.18s ease;
+	}
+
+	.post-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+		border-color: rgba(35, 55, 255, 0.32);
+	}
+
+	.post-date {
+		font-size: 0.82rem;
+		color: var(--ink-muted);
+		margin-bottom: 0.4rem;
+	}
+
+	.post-card h3 {
+		font-size: 1.1rem;
+		line-height: 1.35;
+		margin: 0 0 0.5rem;
+		color: var(--ink);
+		transition: color 0.15s ease;
+	}
+
+	.post-card:hover h3 {
+		color: var(--accent);
+	}
+
+	.post-card p {
+		font-size: 0.93rem;
+		line-height: 1.58;
+		color: var(--ink-muted);
+		margin: 0 0 1rem;
+		flex: 1;
+	}
+
+	.post-cta {
+		font-size: 0.88rem;
+		font-weight: 700;
+		color: var(--accent);
+	}
+
+	.community-card {
+		background: var(--surface-subtle);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		padding: 1.45rem 1.6rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.community-main h3 {
+		font-size: 1.05rem;
+		margin: 0 0 0.45rem;
+		color: var(--ink);
+	}
+
+	.community-main p {
+		font-size: 0.94rem;
+		line-height: 1.6;
+		color: var(--ink-body);
+		margin: 0;
+	}
+
+	.community-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+	}
+
+	.chip-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.36rem 0.85rem;
+		border-radius: 999px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		font-size: 0.86rem;
+		font-weight: 700;
+		color: var(--ink-body) !important;
+		text-decoration: none !important;
+		transition: background-color 0.15s ease, border-color 0.15s ease,
+			color 0.15s ease;
+	}
+
+	.chip-link:hover {
+		background: var(--surface-tint);
+		border-color: rgba(35, 55, 255, 0.35);
+		color: var(--accent) !important;
+	}
+
+	.chip-link-accent {
+		color: var(--accent) !important;
+		border-color: rgba(35, 55, 255, 0.24);
+	}
+
+	/* Let's Connect */
+	.connect-section {
+		margin-bottom: 0;
+	}
+
+	.connect-card {
+		background: linear-gradient(135deg, #f4f7ff 0%, #ffffff 100%);
+		border: 1px solid rgba(35, 55, 255, 0.18);
+		border-radius: var(--radius-lg);
+		padding: 1.85rem 2rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.connect-card h2 {
+		font-size: 1.45rem;
+		margin: 0 0 0.75rem;
+		color: var(--ink);
+	}
+
+	.connect-card p {
+		font-size: 1rem;
+		line-height: 1.68;
+		color: var(--ink-body);
+	}
+
+	/* Responsive */
+	@media (max-width: 720px) {
+		.portfolio {
+			padding: 2rem 1.1rem 3rem;
+			font-size: 16px;
+		}
+
+		.hero,
+		.section {
+			margin-bottom: 2.75rem;
+		}
+
+		.metrics-strip {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.ship-grid,
+		.posts-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.opportunity-card,
+		.connect-card,
+		.ship-card-featured {
+			padding: 1.25rem 1.3rem;
+		}
+
+		.section-header h2 {
+			font-size: 1.35rem;
+			white-space: normal;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cta-btn,
+		.ship-card,
+		.post-card {
+			transition: none;
+		}
+		.cta-btn:hover,
+		.ship-card:hover,
+		.post-card:hover {
+			transform: none;
+		}
+	}
+</style>
