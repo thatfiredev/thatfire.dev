@@ -3,6 +3,8 @@ import BaseHead from "../../components/BaseHead.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import CookieConsent from "../../components/CookieConsent.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import { getCollection } from "astro:content";
 import {
     PORTFOLIO_TITLE_PT,
     SITE_AUTHOR,
@@ -13,6 +15,12 @@ const translations = {
     en: "/",
     pt: "/pt/",
 };
+
+const recentPosts = (
+    await getCollection("blog", ({ id }) => id.startsWith("pt/"))
+)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .slice(0, 2);
 ---
 
 <!doctype html>
@@ -50,14 +58,32 @@ const translations = {
             </p>
             <h4>Blog</h4>
             <p>
-                Voltei a escrever <a href="/pt/blog">blog posts</a>!
+                Voltei a escrever <a href="/pt/blog">blog posts</a>! Aqui estão
+                os mais recentes:
             </p>
+            <ul>
+                {
+                    recentPosts.map((post) => (
+                        <li>
+                            <a
+                                href={`/pt/blog/${(
+                                    post.id.split("/").pop() || ""
+                                ).replace(/\.(md|mdx)$/, "")}/`}
+                            >
+                                {post.data.title}
+                            </a>{" "}
+                            (<FormattedDate date={post.data.pubDate} />)
+                        </li>
+                    ))
+                }
+            </ul>
             <p>Antes deste site, eu escrevia nas seguintes plataformas:</p>
             <ul>
                 <li>
                     <a href="https://medium.com/@thatfire.dev" target="_blank"
                         >Medium (2016-2020)</a
-                    >
+                    > — todos os artigos foram agora importados para{" "}
+                    <a href="/pt/blog">este blog</a>
                 </li>
                 <li>
                     <a href="https://dev.to/rosariopfernandes/" target="_blank"
