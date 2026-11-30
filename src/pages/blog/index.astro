@@ -11,7 +11,7 @@ const posts = (
 	await getCollection("blog", ({ id }) => {
 		return id.startsWith(`${locale}/`);
 	})
-).sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const translations = {
 	en: "/blog/",
@@ -110,12 +110,16 @@ const translations = {
 										post.id.split("/").pop() || ""
 									).replace(/\.(md|mdx)$/, "")}/`}
 								>
-									<img
-										width={720}
-										height={360}
-										src={post.data.heroImage}
-										alt=""
-									/>
+									{
+										post.data.heroImage && (
+											<img
+												width={720}
+												height={360}
+												src={post.data.heroImage}
+												alt=""
+											/>
+										)
+									}
 									<h4 class="title">{post.data.title}</h4>
 									<p class="date">
 										<FormattedDate

@@ -3,11 +3,18 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CookieConsent from "../components/CookieConsent.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import { getCollection } from "astro:content";
 import { PORTFOLIO_TITLE, SITE_AUTHOR, SITE_DESCRIPTION } from "../consts";
 const translations = {
 	en: "/",
 	pt: "/pt/",
 };
+const recentPosts = (
+	await getCollection("blog", ({ id }) => id.startsWith("en/"))
+)
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 2);
 ---
 
 <!doctype html>
@@ -48,8 +55,25 @@ const translations = {
 			</p>
 			<h4>Blog</h4>
 			<p>
-				I'm writing <a href="/blog">blog posts</a> again!
+				I'm writing <a href="/blog">blog posts</a> again! Here are the latest
+				ones:
 			</p>
+			<ul>
+				{
+					recentPosts.map((post) => (
+						<li>
+							<a
+								href={`/blog/${(
+									post.id.split("/").pop() || ""
+								).replace(/\.(md|mdx)$/, "")}/`}
+							>
+								{post.data.title}
+							</a>{" "}
+							(<FormattedDate date={post.data.pubDate} />)
+						</li>
+					))
+				}
+			</ul>
 			<p>
 				Before this website, I used to blog in the following platforms:
 			</p>
@@ -57,6 +81,8 @@ const translations = {
 				<li>
 					<a href="https://medium.com/@thatfire.dev" target="_blank"
 						>Medium (2016-2020)</a
+					> — all posts have now been imported into <a href="/blog"
+						>this blog</a
 					>
 				</li>
 				<li>
